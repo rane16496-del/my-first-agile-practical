@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Bills & Invoices{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Bills & Invoices</h1>
+    <p>View and print invoices for all your bookings.</p>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Invoice ID</th>
+                <th>Customer</th>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>#INV-{{ loop.index }}</td>
+                <td>{{ booking.customer_name }}</td>
+                <td>{{ booking.room_name }}</td>
+                <td>{{ booking.check_in_date }}</td>
+                <td>{{ booking.check_out_date }}</td>
+                <td>₹{{ booking.total_amount }}</td>
+                <td>
+                    {% if booking.status == 'Confirmed' %}
+                    <span class="status-confirmed">{{ booking.status }}</span>
+                    {% else %}
+                    <span class="status-checked-out" style="color: #ccc;">{{ booking.status }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('bill', booking_id=booking.id) }}" class="btn-small">View Bill</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

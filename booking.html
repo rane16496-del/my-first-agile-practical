@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="booking-container">
+    <div class="booking-card">
+        <div class="booking-header">
+            <h2>Complete Your Booking</h2>
+            <p>You are booking: <span class="highlight">{{ room.name }}</span></p>
+        </div>
+
+        <form action="{{ url_for('book_room', room_id=room.id) }}" method="POST" class="booking-form">
+            <div class="form-group">
+                <label for="check_in">Check-in Date</label>
+                <input type="date" id="check_in" name="check_in" required>
+            </div>
+
+            <div class="form-group">
+                <label for="check_out">Check-out Date</label>
+                <input type="date" id="check_out" name="check_out" required>
+            </div>
+
+            <div class="price-summary">
+                <p>Price per night: <strong>₹{{ room.price }}</strong></p>
+            </div>
+
+            <button type="submit" class="btn-primary">Confirm Booking</button>
+            <a href="{{ url_for('rooms') }}" class="btn-cancel">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

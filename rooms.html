@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="rooms-container">
+    <div class="rooms-header" style="display: flex; justify-content: space-between; align-items: center; mb-4">
+        <h1 class="section-title" style="margin-bottom: 0;">My Rooms</h1>
+        <a href="{{ url_for('add_room') }}" class="btn-small"><i class="fas fa-plus"></i> Add Room</a>
+    </div>
+
+    <div class="rooms-grid" style="margin-top: 2rem;">
+        {% for room in rooms %}
+        <div class="room-card">
+            <div class="room-image" style="background-image: url('{{ room.image_url }}');"></div>
+            <div class="room-details">
+                <div class="room-header-row"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <h3>{{ room.name }}</h3>
+                    {% if room.id in occupied_ids %}
+                    <span
+                        style="background: #ff6b6b; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem;">Occupied</span>
+                    {% else %}
+                    <span
+                        style="background: #51cf66; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem;">Available</span>
+                    {% endif %}
+                </div>
+                <p class="room-description">{{ room.description }}</p>
+                <div class="room-footer">
+                    <span class="price">₹{{ room.price }} / night</span>
+
+                    {% if room.id in occupied_ids %}
+                    <button class="btn-book" style="background-color: #ccc; cursor: not-allowed;"
+                        disabled>Booked</button>
+                    {% else %}
+                    <a href="{{ url_for('new_booking', room_id=room.id) }}" class="btn-book">Book Now</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

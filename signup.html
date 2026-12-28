@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="form-card" style="width: 100%; max-width: 400px;">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: #d4af37;">Join Easystay</h2>
+        <form action="{{ url_for('signup') }}" method="POST">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn-submit">Sign Up</button>
+        </form>
+        <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">Already have an account? <a href="{{ url_for('login') }}" style="color: #d4af37; text-decoration: none;">Login</a></p>
+    </div>
+</div>
+{% endblock %}

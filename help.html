@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Help & Support{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Help & Support</h1>
+    <p>Guide on how to use your Hotel Dashboard.</p>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Guide Card -->
+    <div class="stat-card" style="display: block;">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <div class="stat-icon"><i class="fas fa-book"></i></div>
+            <div class="stat-info">
+                <h3>User Guide</h3>
+            </div>
+        </div>
+
+        <div style="color: #ccc; line-height: 1.6;">
+            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">How to Add a Room?</h4>
+            <p style="margin-bottom: 1rem;">Go to the <strong>Rooms</strong> tab and click on the "Add Room" button.
+                Fill in the details like Room Number, Price, and upload an image link.</p>
+
+            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">How to Make a Booking?</h4>
+            <p style="margin-bottom: 1rem;">Click on <strong>New Booking</strong> in the sidebar. Enter the Customer's
+                details and select an available room. The Total Amount will be calculated automatically.</p>
+
+            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">How to Check Out a Guest?</h4>
+            <p style="margin-bottom: 1rem;">Go to the <strong>Dashboard</strong>. Find the active booking in the "Recent
+                Bookings" list and click the <span
+                    style="background-color: #4CAF50; padding: 2px 6px; border-radius: 4px; color: white; font-size: 0.8rem;">✓</span>
+                Check Out button.</p>
+
+            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Where are my Invoices?</h4>
+            <p style="margin-bottom: 1rem;">You can view past invoices in the <strong>Bills</strong> section. Click
+                "View Bill" to generate a printable invoice.</p>
+        </div>
+    </div>
+
+    <!-- Support Card -->
+    <div class="stat-card" style="display: block;">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <div class="stat-icon"><i class="fas fa-headset"></i></div>
+            <div class="stat-info">
+                <h3>Contact Support</h3>
+            </div>
+        </div>
+        <p style="color: #ccc; margin-bottom: 1rem;">Need technical assistance? We are available 24/7 to help you run
+            your business smoothly.</p>
+
+        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+            <p style="color: var(--white); margin-bottom: 0.5rem;"><i class="fas fa-envelope"
+                    style="width: 20px; color: var(--primary-color);"></i> support@easystay.com</p>
+            <p style="color: var(--white);"><i class="fas fa-phone"
+                    style="width: 20px; color: var(--primary-color);"></i> +91 1234567890</p>
+        </div>
+
+        <p style="color: #888; font-size: 0.9rem;">Version 1.0.0 | Licensed to {{ session.get('hotel_name', 'You') }}
+        </p>
+    </div>
+</div>
+{% endblock %}

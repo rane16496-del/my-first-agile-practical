@@ -1,0 +1,88 @@
+/* Bill Specific Styles */
+.bill-container {
+    background: white;
+    padding: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+}
+
+.bill-logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #d4af37;
+}
+
+.bill-meta {
+    text-align: right;
+}
+
+.bill-to {
+    margin-bottom: 2rem;
+}
+
+.bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.bill-table th,
+.bill-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.bill-total {
+    text-align: right;
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    margin-top: 2rem;
+}
+
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 8rem;
+    color: rgba(0, 255, 0, 0.1);
+    font-weight: 900;
+    border: 10px solid rgba(0, 255, 0, 0.1);
+    padding: 0.5rem 2rem;
+    pointer-events: none;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .bill-container,
+    .bill-container * {
+        visibility: visible;
+    }
+
+    .bill-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}

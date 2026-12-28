@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Experience Luxury in Nashik</h1>
+    <p>Welcome to Easystay Nashik, your gateway to the best stays in the wine capital of India.</p>
+    {% if session.get('user_id') %}
+    <a href="{{ url_for('rooms') }}" class="btn-hero">View Rooms</a>
+    {% else %}
+    <a href="{{ url_for('signup') }}" class="btn-hero">Join Us</a>
+    {% endif %}
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>Premium Rooms</h3>
+        <p>Designed for comfort and elegance.</p>
+    </div>
+    <div class="feature-card">
+        <h3>24/7 Service</h3>
+        <p>We are here to serve you anytime.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Best Rates</h3>
+        <p>Luxury at an affordable price.</p>
+    </div>
+</div>
+{% endblock %}
