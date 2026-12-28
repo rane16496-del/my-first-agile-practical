@@ -1,4 +1,5 @@
 # Hotel Management Dashboard using Flask
+how many hotels
 
 A premium, multi-tenant Hotel Management System allowing owners to manage rooms, bookings, customers, and billing with a modern "Dark Glass" UI.
 
